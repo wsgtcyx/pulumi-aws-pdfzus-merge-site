@@ -1,0 +1,3 @@
+name: pdfzus-merge-site-python
+runtime: python
+description: Minimales Python-Beispiel fuer PdfMergeSite

@@ -1,0 +1,18 @@
+name: pdfzus-merge-site-yaml
+runtime: yaml
+description: Minimales YAML-Beispiel fuer PdfMergeSite
+
+resources:
+  site:
+    type: pdfzus-merge-site:index:PdfMergeSite
+    properties:
+      projectTag: bewerbung
+      siteName: bewerbung-pdf-merge
+      priceClass: PriceClass_100
+      tags:
+        environment: demo
+        source: pulumi
+
+outputs:
+  websiteUrl: ${site.websiteUrl}
+  distributionDomainName: ${site.distributionDomainName}

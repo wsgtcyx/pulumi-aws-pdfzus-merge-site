@@ -1,0 +1,177 @@
+{
+  "name": "pdfzus-merge-site",
+  "displayName": "PDF Merge Site",
+  "description": "Pulumi package pdfzus-merge-site deploys a privacy-first PDF merge website to AWS S3 and CloudFront. Die öffentliche Produktreferenz bleibt https://pdfzus.de/.",
+  "keywords": [
+    "category/utility",
+    "kind/component",
+    "aws",
+    "cloudfront",
+    "s3",
+    "pdf",
+    "merge",
+    "pdfzus"
+  ],
+  "homepage": "https://pdfzus.de/",
+  "license": "Apache-2.0",
+  "repository": "github.com/wsgtcyx/pulumi-aws-pdfzus-merge-site",
+  "logoUrl": "https://raw.githubusercontent.com/wsgtcyx/pulumi-aws-pdfzus-merge-site/main/docs/assets/pdfzus-mark.svg",
+  "pluginDownloadURL": "github://api.github.com/wsgtcyx/pulumi-aws-pdfzus-merge-site",
+  "publisher": "pdfzus",
+  "namespace": "wsgtcyx",
+  "language": {
+    "csharp": {
+      "respectSchemaVersion": true
+    },
+    "go": {
+      "generateResourceContainerTypes": true,
+      "importBasePath": "github.com/wsgtcyx/pulumi-aws-pdfzus-merge-site/sdk/go/pdfzusmergesite",
+      "respectSchemaVersion": true
+    },
+    "nodejs": {
+      "respectSchemaVersion": true
+    },
+    "python": {
+      "pyproject": {
+        "enabled": true
+      },
+      "respectSchemaVersion": true
+    }
+  },
+  "config": {},
+  "provider": {},
+  "resources": {
+    "pdfzus-merge-site:index:PdfMergeSite": {
+      "description": "Deployt eine deutschsprachige PDF-Merge-Website auf AWS. Die öffentliche Produktreferenz ist https://pdfzus.de/.",
+      "properties": {
+        "bucketName": {
+          "type": "string",
+          "description": "Der Name des erzeugten S3-Buckets."
+        },
+        "certificateArn": {
+          "type": "string",
+          "plain": true,
+          "description": "ACM-Zertifikat in us-east-1 für die optionale eigene Domain."
+        },
+        "customDomain": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionale eigene Domain für die Website, z. B. merge.example.de."
+        },
+        "distributionDomainName": {
+          "type": "string",
+          "description": "Der von CloudFront vergebene Hostname."
+        },
+        "distributionId": {
+          "type": "string",
+          "description": "Die CloudFront-Distribution-ID."
+        },
+        "errorDocument": {
+          "type": "string",
+          "plain": true,
+          "description": "Die Fehlerdatei für 403/404-Antworten über CloudFront.",
+          "default": "index.html"
+        },
+        "hostedZoneId": {
+          "type": "string",
+          "plain": true,
+          "description": "Route53 Hosted Zone ID für die optionale eigene Domain."
+        },
+        "indexDocument": {
+          "type": "string",
+          "plain": true,
+          "description": "Die Startdatei innerhalb des eingebetteten Web-Builds.",
+          "default": "index.html"
+        },
+        "priceClass": {
+          "type": "string",
+          "plain": true,
+          "description": "CloudFront-Price-Class, z. B. PriceClass_100 oder PriceClass_All.",
+          "default": "PriceClass_100"
+        },
+        "projectTag": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionaler Projekt-Tag, der zusätzlich auf die AWS-Ressourcen geschrieben wird."
+        },
+        "siteName": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionaler Anzeigename und Bucket-Präfix für die Website. Wenn leer, wird der Ressourcenname verwendet."
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "plain": true
+          },
+          "description": "Zusätzliche AWS-Tags für Bucket, Distribution und DNS-Ressourcen."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Die öffentliche HTTPS-URL der ausgerollten Website."
+        }
+      },
+      "required": [
+        "bucketName",
+        "distributionId",
+        "distributionDomainName",
+        "websiteUrl"
+      ],
+      "inputProperties": {
+        "certificateArn": {
+          "type": "string",
+          "plain": true,
+          "description": "ACM-Zertifikat in us-east-1 für die optionale eigene Domain."
+        },
+        "customDomain": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionale eigene Domain für die Website, z. B. merge.example.de."
+        },
+        "errorDocument": {
+          "type": "string",
+          "plain": true,
+          "description": "Die Fehlerdatei für 403/404-Antworten über CloudFront.",
+          "default": "index.html"
+        },
+        "hostedZoneId": {
+          "type": "string",
+          "plain": true,
+          "description": "Route53 Hosted Zone ID für die optionale eigene Domain."
+        },
+        "indexDocument": {
+          "type": "string",
+          "plain": true,
+          "description": "Die Startdatei innerhalb des eingebetteten Web-Builds.",
+          "default": "index.html"
+        },
+        "priceClass": {
+          "type": "string",
+          "plain": true,
+          "description": "CloudFront-Price-Class, z. B. PriceClass_100 oder PriceClass_All.",
+          "default": "PriceClass_100"
+        },
+        "projectTag": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionaler Projekt-Tag, der zusätzlich auf die AWS-Ressourcen geschrieben wird."
+        },
+        "siteName": {
+          "type": "string",
+          "plain": true,
+          "description": "Optionaler Anzeigename und Bucket-Präfix für die Website. Wenn leer, wird der Ressourcenname verwendet."
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "plain": true
+          },
+          "description": "Zusätzliche AWS-Tags für Bucket, Distribution und DNS-Ressourcen."
+        }
+      },
+      "isComponent": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+name: pdfzus-merge-site-local
+runtime: yaml
+description: Lokales Beispiel für PdfMergeSite
+packages:
+  pdfzus-merge-site: ../../bin
+
+resources:
+  site:
+    type: pdfzus-merge-site:index:PdfMergeSite
+    properties:
+      projectTag: bewerbung
+      priceClass: PriceClass_100
+
+outputs:
+  websiteUrl: ${site.websiteUrl}

@@ -1,0 +1,12 @@
+{
+  "name": "pdfzus-merge-site-nodejs-example",
+  "main": "index.ts",
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5.4.2"
+  },
+  "dependencies": {
+    "@pulumi/pulumi": "^3.165.0",
+    "@wsgtcyx/pdfzus-merge-site": "file:../../sdk/nodejs"
+  }
+}

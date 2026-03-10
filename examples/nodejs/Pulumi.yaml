@@ -1,0 +1,3 @@
+name: pdfzus-merge-site-nodejs
+runtime: nodejs
+description: Minimales TypeScript-Beispiel fuer PdfMergeSite

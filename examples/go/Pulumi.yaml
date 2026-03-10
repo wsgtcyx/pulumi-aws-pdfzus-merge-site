@@ -1,0 +1,3 @@
+name: pdfzus-merge-site-go
+runtime: go
+description: Minimales Go-Beispiel fuer PdfMergeSite

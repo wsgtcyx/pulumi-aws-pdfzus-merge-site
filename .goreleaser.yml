@@ -1,0 +1,36 @@
+project_name: pdfzus-merge-site
+
+before:
+  hooks:
+    - make build_web
+
+builds:
+  - id: build-provider
+    dir: .
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+      - GOROOT=/usr/local/opt/go/libexec
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    main: ./provider/cmd/pulumi-resource-pdfzus-merge-site
+    binary: pulumi-resource-pdfzus-merge-site
+    ldflags:
+      - -s
+      - -w
+      - -X github.com/wsgtcyx/pulumi-aws-pdfzus-merge-site/provider.Version={{.Tag}}
+
+archives:
+  - id: provider-archive
+    name_template: "{{ .Binary }}-{{ .Tag }}-{{ .Os }}-{{ .Arch }}"
+
+release:
+  disable: false
+
+changelog:
+  skip: true
