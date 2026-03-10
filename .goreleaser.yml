@@ -35,4 +35,4 @@ release:
   disable: false
 
 changelog:
-  skip: true
+  disable: true
